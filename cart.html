@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Manifest | Hermes Exchange</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono&display=swap');
+
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            cursor: none;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .teal-glow { box-shadow: 0 0 40px rgba(45, 212, 191, 0.1); }
+
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #2dd4bf, transparent);
+            position: absolute;
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .tier-card-active {
+            border-color: rgba(45, 212, 191, 0.5) !important;
+            background: rgba(45, 212, 191, 0.05) !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <nav class="fixed w-full z-50 px-8 py-6 flex justify-between items-center glass border-b border-white/5">
+        <a href="index.html" class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-teal-400 rounded-lg flex items-center justify-center text-black font-black italic">H</div>
+            <span class="font-extrabold tracking-tighter uppercase text-lg italic">Hermes <span class="text-teal-400">Manifest</span></span>
+        </a>
+        <div class="text-[10px] mono text-white/30 uppercase tracking-[0.4em]">Transaction_Secure: AES-256</div>
+    </nav>
+
+    <main class="pt-32 pb-20 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16" data-aos="fade-down">
+            <h2 class="text-5xl font-black tracking-tighter mb-4 italic uppercase">Drachma Pricing.</h2>
+            <p class="text-white/40 text-xs mono uppercase tracking-widest">Select your level of divinity to update the manifest</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+            
+            <div class="lg:col-span-7 space-y-8" data-aos="fade-right">
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div onclick="updateTier('Foot-Soldier', 89, '1,000 Transmissions, Basic Journey mapping')" 
+                         id="tier-foot-soldier"
+                         class="glass p-6 rounded-[2rem] border-white/5 cursor-pointer hover:border-white/20 transition-all group">
+                        <h3 class="text-xs font-bold mb-1 opacity-50 group-hover:opacity-100">Foot-Soldier</h3>
+                        <div class="text-xl font-black">$89</div>
+                        <div class="text-[8px] mono text-white/20 mt-4 uppercase tracking-tighter">Standard Node</div>
+                    </div>
+                    
+                    <div onclick="updateTier('Messenger', 249, 'Unlimited Transmissions, Priority Processing')" 
+                         id="tier-messenger"
+                         class="glass p-6 rounded-[2rem] border-teal-400/30 bg-teal-400/5 teal-glow cursor-pointer transition-all tier-card-active">
+                        <h3 class="text-xs font-bold mb-1 text-teal-400">Messenger</h3>
+                        <div class="text-xl font-black">$249</div>
+                        <div class="text-[8px] mono text-teal-400/50 mt-4 uppercase tracking-tighter">Prophetic Tier</div>
+                    </div>
+
+                    <div onclick="updateTier('God-Speed', 799, 'White-Glove Onboarding, 24/7 Oracle Access')" 
+                         id="tier-god-speed"
+                         class="glass p-6 rounded-[2rem] border-white/5 cursor-pointer hover:border-white/20 transition-all group">
+                        <h3 class="text-xs font-bold mb-1 opacity-50 group-hover:opacity-100">God-Speed</h3>
+                        <div class="text-xl font-black">$799</div>
+                        <div class="text-[8px] mono text-white/20 mt-4 uppercase tracking-tighter">Olympus Access</div>
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-[2rem] relative overflow-hidden border-l-4 border-teal-400" id="active-package">
+                    <div class="scanline"></div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 id="display-tier-name" class="text-2xl font-black italic mb-2 uppercase">Messenger Tier</h3>
+                            <p id="display-tier-desc" class="text-xs text-white/40 mono mb-6 uppercase tracking-widest leading-relaxed">Sub-orbital Delivery Node<br>Unlimited Transmissions, Priority Processing</p>
+                            <ul class="space-y-2 text-[10px] mono text-teal-400/70">
+                                <li>+ Tactical Signal Encryption</li>
+                                <li>+ Caduceus Network Auth</li>
+                                <li>+ Immediate Sync Active</li>
+                            </ul>
+                        </div>
+                        <div class="text-right">
+                            <div id="display-tier-price" class="text-2xl font-black text-white">$249.00</div>
+                            <div class="text-[10px] text-white/20 mono mt-1">PER_MONTH</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-2 border-dashed border-white/5 rounded-[2rem] p-8 flex flex-col items-center justify-center gap-4 group hover:border-teal-400/30 transition-all cursor-pointer">
+                    <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/20 group-hover:text-teal-400 group-hover:border-teal-400 transition-all">+</div>
+                    <span class="text-[10px] mono uppercase tracking-widest text-white/20">Add Tactical Integration</span>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5" data-aos="fade-left">
+                <div class="glass p-10 rounded-[2.5rem] border-white/10 sticky top-32">
+                    <h3 class="text-lg font-black italic mb-8 uppercase tracking-tighter">Mission Summary</h3>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-white/40 mono">Base Drachma</span>
+                            <span id="summary-subtotal" class="font-bold">$249.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-white/40 mono">Oracle Surcharge</span>
+                            <span class="font-bold">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-teal-400">
+                            <span class="mono italic">Sync Discount</span>
+                            <span class="font-bold">-$0.00</span>
+                        </div>
+                        <div class="h-[1px] w-full bg-white/5 my-4"></div>
+                        <div class="flex justify-between items-end">
+                            <span class="text-[10px] text-teal-400 font-black uppercase tracking-[0.2em]">Total Velocity</span>
+                            <span id="summary-total" class="text-4xl font-black italic tracking-tighter">$249.00</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <button onclick="proceedToCheckout()" class="w-full py-5 bg-teal-400 text-black font-black rounded-2xl uppercase text-xs tracking-widest hover:scale-[1.02] transition-all shadow-[0_0_30px_rgba(45,212,191,0.2)]">
+                            Authorize Deployment
+                        </button>
+                        <p class="text-[8px] text-center text-white/20 mono uppercase tracking-widest leading-relaxed">
+                            By authorizing, you agree to the Olympian Terms of Transmission and immediate sync with the Caduceus network.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 flex items-center justify-center gap-4 pt-8 border-t border-white/5">
+                        <div class="flex flex-col items-center">
+                            <div class="text-[10px] font-black italic mb-1">HERMES_SECURE</div>
+                            <div class="w-24 h-1 bg-teal-400/20 rounded-full overflow-hidden">
+                                <div class="w-full h-full bg-teal-400 animate-[pulse_2s_infinite]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="hermes-cursor" class="fixed top-0 left-0 w-4 h-4 bg-teal-400 rounded-full pointer-events-none z-[9999] mix-blend-difference"></div>
+    
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Cursor Logic
+        const cursor = document.getElementById('hermes-cursor');
+        window.addEventListener('mousemove', (e) => {
+            cursor.style.transform = `translate(${e.clientX - 8}px, ${e.clientY - 8}px)`;
+            cursor.style.opacity = "1";
+        });
+
+        // Pricing State (Defaults to Messenger)
+        let currentTier = "Messenger";
+        let currentPrice = "249.00";
+
+        function updateTier(name, price, desc) {
+            currentTier = name;
+            currentPrice = price.toFixed(2);
+
+            // Update Text
+            document.getElementById('display-tier-name').innerText = name + ' Tier';
+            document.getElementById('display-tier-desc').innerHTML = 'Sub-orbital Delivery Node<br>' + desc;
+            document.getElementById('display-tier-price').innerText = '$' + currentPrice;
+            document.getElementById('summary-subtotal').innerText = '$' + currentPrice;
+            document.getElementById('summary-total').innerText = '$' + currentPrice;
+
+            // Update Active Card Styles
+            const tiers = ['foot-soldier', 'messenger', 'god-speed'];
+            tiers.forEach(t => {
+                const el = document.getElementById('tier-' + t);
+                if(el) {
+                    el.classList.remove('tier-card-active', 'teal-glow', 'bg-teal-400/5', 'border-teal-400/30');
+                    el.classList.add('border-white/5');
+                    const h3 = el.querySelector('h3');
+                    if(h3) h3.classList.remove('text-teal-400');
+                }
+            });
+
+            const activeId = 'tier-' + name.toLowerCase().replace(' ', '-');
+            const activeEl = document.getElementById(activeId);
+            if(activeEl) {
+                activeEl.classList.add('tier-card-active', 'teal-glow', 'bg-teal-400/5', 'border-teal-400/30');
+                activeEl.classList.remove('border-white/5');
+                const h3 = activeEl.querySelector('h3');
+                if(h3) h3.classList.add('text-teal-400');
+            }
+            
+            // Re-trigger scanline animation
+            const pkg = document.getElementById('active-package');
+            pkg.style.animation = 'none';
+            pkg.offsetHeight; 
+            pkg.style.animation = null;
+        }
+
+        // Navigation Logic
+        function proceedToCheckout() {
+            // Construct the URL with parameters to pass data to checkout.html
+            const destination = `checkout.html?tier=${encodeURIComponent(currentTier)}&price=${currentPrice}`;
+            
+            // Optional: Visual feedback
+            const btn = event.currentTarget;
+            btn.innerText = "INITIATING SYNC...";
+            
+            setTimeout(() => {
+                window.location.href = destination;
+            }, 600);
+        }
+
+        // Handle incoming URL params if user came from index.html
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const tier = params.get('tier');
+            if (tier) {
+                if (tier === 'foot-soldier') updateTier('Foot-Soldier', 89, '1,000 Transmissions, Basic Journey mapping');
+                if (tier === 'messenger') updateTier('Messenger', 249, 'Unlimited Transmissions, Priority Processing');
+                if (tier === 'god-speed') updateTier('God-Speed', 799, 'White-Glove Onboarding, 24/7 Oracle Access');
+            }
+        });
+    </script>
+</body>
+</html>

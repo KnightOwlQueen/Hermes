@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consult the Oracle | Hermes Exchange</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono&display=swap');
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow: hidden; /* Terminal-style focus */
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .oracle-glow {
+            text-shadow: 0 0 20px rgba(45, 212, 191, 0.5);
+        }
+
+        .terminal-container {
+            background: radial-gradient(circle at center, #020617 0%, #000 100%);
+            border: 1px solid rgba(45, 212, 191, 0.1);
+        }
+
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: #2dd4bf; }
+        }
+
+        .portal-ring {
+            border: 2px solid rgba(45, 212, 191, 0.05);
+            border-radius: 50%;
+            position: absolute;
+            animation: ripple 4s linear infinite;
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="h-screen flex items-center justify-center p-6">
+
+    <div class="absolute inset-0 flex items-center justify-center -z-10 overflow-hidden">
+        <div class="portal-ring w-[300px] h-[300px]"></div>
+        <div class="portal-ring w-[500px] h-[500px]" style="animation-delay: 1s;"></div>
+        <div class="portal-ring w-[700px] h-[700px]" style="animation-delay: 2s;"></div>
+    </div>
+
+    <nav class="absolute top-0 w-full p-8 flex justify-between items-center">
+        <a href="index.html" class="flex items-center gap-3 group">
+            <div class="w-8 h-8 border border-white/20 rounded-full flex items-center justify-center group-hover:border-teal-400 transition-all">
+                <span class="text-[10px] text-white/50 group-hover:text-teal-400">ESC</span>
+            </div>
+            <span class="text-[10px] mono uppercase tracking-widest text-white/20">Return to Pantheon</span>
+        </a>
+        <div class="text-[10px] mono text-teal-500/50">SYSTEM_STATUS: OMNISCIENT</div>
+    </nav>
+
+    <main class="w-full max-w-3xl" data-aos="zoom-in">
+        <div class="text-center mb-12">
+            <h1 class="text-xs mono text-teal-400 uppercase tracking-[0.8em] mb-4">Consultation Sequence</h1>
+            <h2 class="text-4xl font-black italic tracking-tighter oracle-glow uppercase">Speak, Messenger.</h2>
+        </div>
+
+        <div class="terminal-container rounded-[2rem] p-10 shadow-2xl relative">
+            <div class="space-y-8 min-h-[300px] mb-12 overflow-y-auto">
+                <div class="flex gap-4" data-aos="fade-right">
+                    <div class="w-6 h-6 rounded bg-teal-400 flex-shrink-0 flex items-center justify-center text-black font-black text-[8px]">O</div>
+                    <div class="space-y-2">
+                        <p class="text-sm mono text-teal-400/80">ORACLE_AI: Welcome to the Hermes Exchange. I perceive your arrival. Are you seeking to scale your commerce velocity or integrate with the existing Pantheon ecosystem?</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 justify-end">
+                    <div class="bg-white/5 p-4 rounded-2xl rounded-tr-none border border-white/10 max-w-[80%]">
+                        <p class="text-sm text-white/70">I need to scale my sales pipeline by 300% before the next fiscal quarter.</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <div class="w-6 h-6 rounded bg-teal-400 flex-shrink-0 flex items-center justify-center text-black font-black text-[8px]">O</div>
+                    <div class="flex gap-1 items-center">
+                        <div class="w-1 h-1 bg-teal-400 rounded-full animate-bounce"></div>
+                        <div class="w-1 h-1 bg-teal-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                        <div class="w-1 h-1 bg-teal-400 rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="absolute left-4 top-1/2 -translate-y-1/2 text-teal-400 mono">></div>
+                <input type="text" 
+                       placeholder="Submit your query to the void..." 
+                       class="w-full bg-white/5 border border-white/10 rounded-xl py-4 pl-10 pr-32 outline-none focus:border-teal-400/50 transition-all text-sm mono">
+                <button class="absolute right-2 top-1/2 -translate-y-1/2 bg-teal-400 text-black px-6 py-2 rounded-lg font-black text-[10px] uppercase tracking-widest hover:brightness-110 transition-all">Execute</button>
+            </div>
+        </div>
+
+        <div class="mt-12 grid grid-cols-3 gap-8">
+            <div class="text-center">
+                <div class="text-lg font-bold mono">0.002s</div>
+                <div class="text-[8px] uppercase tracking-[0.2em] text-white/30">Inference Speed</div>
+            </div>
+            <div class="text-center">
+                <div class="text-lg font-bold mono text-teal-400">LIVE</div>
+                <div class="text-[8px] uppercase tracking-[0.2em] text-white/30">Prophetic Accuracy</div>
+            </div>
+            <div class="text-center">
+                <div class="text-lg font-bold mono">24/7</div>
+                <div class="text-[8px] uppercase tracking-[0.2em] text-white/30">Oracle Uptime</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+</html>

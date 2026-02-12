@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hermes Exchange | Divine Velocity CRM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono&display=swap');
+
+        :root {
+            --mercury: #e2e8f0;
+            --sonic-teal: #2dd4bf;
+            --void: #020617;
+        }
+
+        body {
+            background-color: var(--void);
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .teal-glow {
+            box-shadow: 0 0 40px rgba(45, 212, 191, 0.15);
+        }
+
+        /* Winged Animation for elements */
+        .winged-float {
+            animation: wingedFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes wingedFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+
+        .velocity-mask {
+            mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+        }
+        /* Physics for the trail dots */
+        .trail-dot {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: #2dd4bf;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9997;
+            opacity: 0.6;
+            transition: transform 0.1s linear, opacity 0.4s ease-out;
+        }
+
+        /* Magnify effect when hovering over links */
+        .cursor-active #hermes-cursor {
+            transform: scale(2.5);
+            background: #fff;
+        }
+        
+        .cursor-active #cursor-aura {
+            transform: scale(0.5);
+            border-color: #fff;
+        }
+
+        /* Ensure links still look like links */
+        a, button { cursor: none; }
+    </style>
+</head>
+<body>
+
+    <div id="hermes-cursor" class="fixed top-0 left-0 w-4 h-4 bg-teal-400 rounded-full pointer-events-none z-[9999] mix-blend-difference opacity-0 transition-opacity duration-300"></div>
+<div id="cursor-aura" class="fixed top-0 left-0 w-8 h-8 border border-teal-500/30 rounded-full pointer-events-none z-[9998] transition-transform duration-150 ease-out opacity-0"></div>
+
+<nav class="fixed w-full z-50 px-8 py-6 flex justify-between items-center glass border-b border-white/5">
+    <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-8 h-8 bg-teal-400 rounded-lg flex items-center justify-center text-black font-black italic group-hover:scale-110 transition-transform">H</div>
+        <span class="font-extrabold tracking-tighter uppercase text-lg italic">Hermes <span class="text-teal-400">Exchange</span></span>
+    </a>
+
+    <div class="hidden lg:flex gap-8 text-[10px] font-bold uppercase tracking-widest text-white/60">
+        <a href="features.html" class="hover:text-teal-400 transition-colors">Platform</a>
+        <a href="messenger.html" class="hover:text-teal-400 transition-colors">Solutions</a>
+        <a href="index.html#pricing" class="hover:text-teal-400 transition-colors">Pricing</a>
+        <a href="#" class="hover:text-teal-400 transition-colors opacity-50 cursor-not-allowed">Resources</a>
+    </div>
+
+    <a href="oracle.html" class="bg-white text-black px-6 py-2 rounded-full font-black text-[10px] uppercase tracking-widest hover:bg-teal-400 hover:scale-105 transition-all">
+        Command Speed
+    </a>
+</nav>
+    <header class="relative pt-48 pb-32 px-6 overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10">
+            <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-teal-500/10 blur-[120px] rounded-full"></div>
+        </div>
+        
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-teal-500/30 bg-teal-500/5 text-teal-400 text-[10px] font-bold uppercase tracking-widest mb-8 winged-float" data-aos="fade-down">
+                ⚡ Divine Transmission Received
+            </div>
+            <h1 class="text-6xl md:text-8xl font-black tracking-tighter mb-8 leading-[0.9]" data-aos="fade-up">
+                MOVE AT <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-teal-400 to-white/20 italic">GODLIKE VELOCITY.</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg text-white/50 mb-12" data-aos="fade-up" data-aos-delay="100">
+                The messenger god of commerce has arrived. Hermes Exchange is the high-frequency CRM designed to deliver messages and close deals before the echo fades.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center" data-aos="fade-up" data-aos-delay="200">
+                <button class="px-10 py-5 bg-teal-400 text-black font-black rounded-2xl uppercase text-xs tracking-widest hover:scale-105 transition-all teal-glow">Deploy Messenger</button>
+                <button class="px-10 py-5 glass rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-white/5 transition-all">View Pantheon Map</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div>
+                    <h2 class="text-4xl font-black tracking-tighter uppercase mb-4">Winged Pipeline</h2>
+                    <p class="text-white/40 max-w-md">Visualize your revenue flow with frictionless transition physics.</p>
+                </div>
+                <div class="mono text-[10px] text-teal-500 bg-teal-500/10 px-4 py-2 rounded-full border border-teal-500/20">STATUS: HYPER_DRIVE_ACTIVE</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 velocity-mask">
+                <div class="glass p-8 rounded-[2rem] border-l-2 border-teal-400/50" data-aos="fade-right" data-aos-delay="100">
+                    <div class="flex justify-between mb-8">
+                        <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center italic font-black text-teal-400">1</div>
+                        <div class="text-[10px] font-bold text-white/20 tracking-widest">LEADS</div>
+                    </div>
+                    <h4 class="font-bold text-xl mb-2">Discovery</h4>
+                    <p class="text-xs text-white/40 mb-6 italic">Divine sparks captured.</p>
+                    <div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                        <div class="h-full bg-teal-400 w-2/3"></div>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-[2rem]" data-aos="fade-right" data-aos-delay="200">
+                    <div class="flex justify-between mb-8">
+                        <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center italic font-black">2</div>
+                        <div class="text-[10px] font-bold text-white/20 tracking-widest">PITCH</div>
+                    </div>
+                    <h4 class="font-bold text-xl mb-2">Transmission</h4>
+                    <p class="text-xs text-white/40 mb-6 italic">The message is sent.</p>
+                    <div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                        <div class="h-full bg-white/20 w-1/2"></div>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-[2rem]" data-aos="fade-right" data-aos-delay="300">
+                    <div class="flex justify-between mb-8">
+                        <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center italic font-black">3</div>
+                        <div class="text-[10px] font-bold text-white/20 tracking-widest">NEGOTIATE</div>
+                    </div>
+                    <h4 class="font-bold text-xl mb-2">The Drachma</h4>
+                    <p class="text-xs text-white/40 mb-6 italic">Terms of the pantheon.</p>
+                    <div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                        <div class="h-full bg-white/20 w-1/3"></div>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-[2rem] bg-gradient-to-br from-teal-500/20 to-transparent border-teal-500/30" data-aos="fade-right" data-aos-delay="400">
+                    <div class="flex justify-between mb-8">
+                        <div class="w-10 h-10 rounded-full bg-teal-400 flex items-center justify-center italic font-black text-black">✓</div>
+                        <div class="text-[10px] font-bold text-teal-400 tracking-widest">WON</div>
+                    </div>
+                    <h4 class="font-bold text-xl mb-2">Olympian Seal</h4>
+                    <p class="text-xs text-white/60 mb-6 italic">The deal is divine.</p>
+                    <div class="h-1 w-full bg-teal-400 rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white/2">
+        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-20">
+            <div class="lg:w-1/2" data-aos="fade-up">
+                <div class="w-12 h-12 bg-teal-400/10 border border-teal-400/20 rounded-xl flex items-center justify-center text-teal-400 mb-6">☤</div>
+                <h2 class="text-5xl font-black tracking-tighter leading-none mb-6">THE CADUCEUS <br>BUILDER.</h2>
+                <p class="text-lg text-white/50 mb-8">
+                    Twist and weave your customer journeys. Map every interaction from first transmission to final conversion with our serpentine automation engine.
+                </p>
+                <ul class="space-y-4 text-sm font-bold uppercase tracking-widest text-teal-400/80">
+                    <li class="flex items-center gap-3"><span>⚡</span> Instant Delivery Triggers</li>
+                    <li class="flex items-center gap-3"><span>⚡</span> Cross-Pantheon Sync</li>
+                    <li class="flex items-center gap-3"><span>⚡</span> Heroic Personalization</li>
+                </ul>
+            </div>
+            <div class="lg:w-1/2 relative" data-aos="zoom-in">
+                <div class="glass p-4 rounded-[3rem] border-white/10 rotate-3 teal-glow">
+                    <div class="bg-slate-900 rounded-[2rem] p-8 aspect-video flex items-center justify-center border border-white/5">
+                        <div class="text-[10px] mono text-teal-500/40 uppercase tracking-tighter">
+                            [ Visual Journey Map Interface ]
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -bottom-10 -left-10 glass p-6 rounded-2xl -rotate-6 border-teal-500/20">
+                    <div class="text-2xl font-black">99.9%</div>
+                    <div class="text-[8px] uppercase tracking-widest text-white/40">Uptime Delivery</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-xs font-mono text-teal-500 uppercase tracking-[0.5em] mb-4" data-aos="fade-up">Integrations</h2>
+            <h3 class="text-5xl font-black tracking-tighter mb-16" data-aos="fade-up" data-aos-delay="100">PANTHEON CONNECTIVITY.</h3>
+            
+            <div class="relative h-[400px] flex items-center justify-center" data-aos="zoom-out">
+                <div class="w-32 h-32 rounded-full bg-teal-400 flex items-center justify-center text-black font-black text-4xl shadow-[0_0_80px_rgba(45,212,191,0.4)] z-10">☤</div>
+                
+                <div class="absolute w-[300px] h-[300px] border border-white/5 rounded-full animate-[spin_20s_linear_infinite]">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-12 h-12 glass rounded-xl flex items-center justify-center text-xs">SF</div>
+                </div>
+                <div class="absolute w-[500px] h-[500px] border border-white/5 rounded-full animate-[spin_35s_linear_infinite_reverse]">
+                    <div class="absolute top-1/2 -left-6 -translate-y-1/2 w-12 h-12 glass rounded-xl flex items-center justify-center text-xs">SL</div>
+                </div>
+                
+                <p class="absolute bottom-0 text-white/30 text-[10px] uppercase tracking-widest">Connect 500+ Olympian Apps in one click</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 border-y border-white/5 bg-teal-500/[0.02]">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+            <div data-aos="fade-up" data-aos-delay="100">
+                <div class="text-4xl font-black text-teal-400 mb-2">4.2x</div>
+                <div class="text-[10px] uppercase tracking-widest text-white/40">Velocity Increase</div>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="200">
+                <div class="text-4xl font-black text-teal-400 mb-2">98%</div>
+                <div class="text-[10px] uppercase tracking-widest text-white/40">Message Deliverability</div>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="300">
+                <div class="text-4xl font-black text-teal-400 mb-2">$12B</div>
+                <div class="text-[10px] uppercase tracking-widest text-white/40">Drachma Transacted</div>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="400">
+                <div class="text-4xl font-black text-teal-400 mb-2">0.2s</div>
+                <div class="text-[10px] uppercase tracking-widest text-white/40">Global Sync Speed</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="glass p-10 rounded-[2.5rem] hover:border-teal-500/30 transition-all group" data-aos="fade-up">
+                    <div class="mb-6 text-teal-400 text-3xl group-hover:scale-110 transition-transform">⚡</div>
+                    <h4 class="text-xl font-bold mb-4 italic">Sonic Alerts</h4>
+                    <p class="text-white/50 text-sm leading-relaxed">Real-time signal processing that notifies your sales heroes the millisecond a prospect shows intent.</p>
+                </div>
+                <div class="glass p-10 rounded-[2.5rem] hover:border-teal-500/30 transition-all group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="mb-6 text-teal-400 text-3xl group-hover:scale-110 transition-transform">👣</div>
+                    <h4 class="text-xl font-bold mb-4 italic">Winged Footprints</h4>
+                    <p class="text-white/50 text-sm leading-relaxed">Advanced attribution mapping that tracks every step of the customer journey across the digital ether.</p>
+                </div>
+                <div class="glass p-10 rounded-[2.5rem] hover:border-teal-500/30 transition-all group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="mb-6 text-teal-400 text-3xl group-hover:scale-110 transition-transform">🏛️</div>
+                    <h4 class="text-xl font-bold mb-4 italic">Temple Storage</h4>
+                    <p class="text-white/50 text-sm leading-relaxed">Infinite data retention with god-tier encryption. Your leads are protected by the iron laws of Olympus.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 bg-gradient-to-b from-transparent to-teal-950/10">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="mb-12" data-aos="fade-up">
+                <p class="text-teal-400 mono text-[10px] tracking-[0.5em] mb-8">TESTIMONIALS</p>
+                <blockquote class="text-3xl md:text-4xl font-light italic leading-snug text-white/90">
+                    "Since deploying Hermes Exchange, our communication velocity has surpassed human limits. We are closing deals before the prospect even finishes their thought."
+                </blockquote>
+                <div class="mt-8 flex items-center justify-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-white/10 border border-teal-500/30"></div>
+                    <div class="text-left">
+                        <div class="font-bold text-sm">Agamemnon Stark</div>
+                        <div class="text-[10px] uppercase text-white/30 tracking-widest">CEO, Mycenae Marketing</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="py-32 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-5xl font-black tracking-tighter mb-4 italic">DRACHMA PRICING.</h2>
+            <p class="text-white/40">Select your level of divinity.</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass p-10 rounded-[2.5rem] border-white/5" data-aos="fade-up">
+                <h3 class="text-lg font-bold mb-1">Foot-Soldier</h3>
+                <div class="text-3xl font-black mb-6">$89<span class="text-sm text-white/30">/mo</span></div>
+                <ul class="space-y-4 mb-10 text-xs text-white/50 mono">
+                    <li>> 1,000 Transmissions</li>
+                    <li>> Basic Journey Mapping</li>
+                    <li>> Standard Support</li>
+                </ul>
+                <a href="cart.html?tier=foot-soldier">
+                    <button class="w-full py-4 rounded-xl border border-white/10 text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-black transition-all">Begin Journey</button>
+                </a>
+            </div>
+
+            <div class="glass p-10 rounded-[2.5rem] border-teal-400/30 bg-teal-400/5 relative scale-105 teal-glow" data-aos="fade-up" data-aos-delay="100">
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-teal-400 text-black px-4 py-1 rounded-full text-[8px] font-black uppercase tracking-widest">Most Prophetic</div>
+                <h3 class="text-lg font-bold mb-1">Messenger</h3>
+                <div class="text-3xl font-black mb-6">$249<span class="text-sm text-white/30">/mo</span></div>
+                <ul class="space-y-4 mb-10 text-xs text-teal-400/80 mono">
+                    <li>> Unlimited Transmissions</li>
+                    <li>> Caduceus Campaign Builder</li>
+                    <li>> Priority Signal Processing</li>
+                </ul>
+                <a href="cart.html?tier=messenger">
+                    <button class="w-full py-4 rounded-xl bg-teal-400 text-black text-[10px] font-black uppercase tracking-widest hover:brightness-110 transition-all">Command Velocity</button>
+                </a>
+            </div>
+
+            <div class="glass p-10 rounded-[2.5rem] border-white/5" data-aos="fade-up" data-aos-delay="200">
+                <h3 class="text-lg font-bold mb-1">God-Speed</h3>
+                <div class="text-3xl font-black mb-6">$799<span class="text-sm text-white/30">/mo</span></div>
+                <ul class="space-y-4 mb-10 text-xs text-white/50 mono">
+                    <li>> White-Glove Onboarding</li>
+                    <li>> Custom Pantheon API</li>
+                    <li>> 24/7 Oracle Access</li>
+                </ul>
+                <a href="cart.html?tier=god-speed">
+                    <button class="w-full py-4 rounded-xl border border-white/10 text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-black transition-all">Ascend to Olympus</button>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer class="py-20 px-8 border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <h5 class="text-[10px] font-black uppercase tracking-[0.2em] text-teal-400 mb-6">Platform</h5>
+                    <ul class="space-y-4 text-xs text-white/40">
+                        <li><a href="#" class="hover:text-white transition-colors">Velocity Engine</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Winged Pipeline</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Pantheon Sync</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-[10px] font-black uppercase tracking-[0.2em] text-teal-400 mb-6">Company</h5>
+                    <ul class="space-y-4 text-xs text-white/40">
+                        <li><a href="#" class="hover:text-white transition-colors">About Pantheon</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Heroic Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Olympian Events</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-[10px] font-black uppercase tracking-[0.2em] text-teal-400 mb-6">Legal</h5>
+                    <ul class="space-y-4 text-xs text-white/40">
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Decree</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Oracle</a></li>
+                    </ul>
+                </div>
+                <div class="text-right">
+                    <div class="flex justify-end items-center gap-3 mb-6">
+                        <div class="w-8 h-8 bg-teal-400 rounded-lg flex items-center justify-center text-black font-black italic">H</div>
+                        <span class="font-extrabold tracking-tighter uppercase italic">Hermes</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 pt-8 border-t border-white/5">
+                <p class="text-[10px] uppercase tracking-[0.4em] text-white/20">© 2026 Olympian Systems Corp. All Rights Reserved.</p>
+                <div class="flex gap-6 text-[10px] uppercase tracking-widest text-white/40">
+                    <span>Twitter</span>
+                    <span>Discord</span>
+                    <span>LinkedIn</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <footer class="py-20 px-8 border-t border-white/5">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="flex items-center gap-3">
+                <div class="w-6 h-6 bg-white/10 rounded flex items-center justify-center text-[10px] italic">H</div>
+                <span class="font-bold tracking-tighter uppercase text-sm">Hermes Exchange</span>
+            </div>
+            <p class="text-[10px] uppercase tracking-[0.4em] text-white/20">© 2026 Olympian Systems Corp. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // --- MERCURY TRAIL CURSOR LOGIC ---
+        const cursor = document.getElementById('hermes-cursor');
+        const aura = document.getElementById('cursor-aura');
+        const dots = [];
+        const DOT_COUNT = 8;
+
+        // Initialize trail dots
+        for (let i = 0; i < DOT_COUNT; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'trail-dot';
+            document.body.appendChild(dot);
+            dots.push({ el: dot, x: 0, y: 0 });
+        }
+
+        let mouseX = 0;
+        let mouseY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Show cursor on first movement
+            cursor.style.opacity = "1";
+            aura.style.opacity = "1";
+
+            // Main cursor position
+            cursor.style.transform = `translate(${mouseX - 8}px, ${mouseY - 8}px)`;
+            
+            // Aura follow with slight delay
+            setTimeout(() => {
+                aura.style.transform = `translate(${mouseX - 16}px, ${mouseY - 16}px)`;
+            }, 50);
+        });
+
+        // Animate the "Winged Trail" dots
+        function animateTrail() {
+            let x = mouseX;
+            let y = mouseY;
+
+            dots.forEach((dot, index) => {
+                const nextDot = dots[index + 1] || dots[0];
+                dot.x = x;
+                dot.y = y;
+                dot.el.style.transform = `translate(${x - 3}px, ${y - 3}px) scale(${(DOT_COUNT - index) / DOT_COUNT})`;
+                
+                x += (nextDot.x - x) * 0.35;
+                y += (nextDot.y - y) * 0.35;
+            });
+            requestAnimationFrame(animateTrail);
+        }
+        animateTrail();
+
+        // Interaction Detection
+        const interactives = document.querySelectorAll('a, button');
+        interactives.forEach(el => {
+            el.addEventListener('mouseenter', () => document.body.classList.add('cursor-active'));
+            el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-active'));
+        });
+    </script>
+</body>
+</html>

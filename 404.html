@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 | Signal Lost</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono&display=swap');
+
+        :root {
+            --sonic-teal: #2dd4bf;
+        }
+
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+            font-family: 'JetBrains Mono', monospace;
+            overflow: hidden;
+        }
+
+        .glass-ui {
+            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .glitch {
+            font-size: 8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff,
+                         0.025em 0.04em 0 #fffc00;
+            animation: glitch 725ms infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff, 0.025em 0.04em 0 #fffc00; }
+            14% { text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff, 0.025em 0.04em 0 #fffc00; }
+            15% { text-shadow: -0.05em -0.025em 0 #00fffc, 0.025em 0.035em 0 #fc00ff, -0.05em -0.05em 0 #fffc00; }
+            49% { text-shadow: -0.05em -0.025em 0 #00fffc, 0.025em 0.035em 0 #fc00ff, -0.05em -0.05em 0 #fffc00; }
+            50% { text-shadow: 0.05em 0.035em 0 #00fffc, 0.03em 0 0 #fc00ff, 0 -0.04em 0 #fffc00; }
+            99% { text-shadow: 0.05em 0.035em 0 #00fffc, 0.03em 0 0 #fc00ff, 0 -0.04em 0 #fffc00; }
+            100% { text-shadow: -0.05em 0 0 #00fffc, -0.025em -0.035em 0 #fc00ff, -0.04em -0.05em 0 #fffc00; }
+        }
+
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 10;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(45, 212, 191, 0.1) 50%, rgba(0, 0, 0, 0) 100%);
+            opacity: 0.1;
+            position: absolute;
+            bottom: 100%;
+            animation: scanline 6s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { bottom: 100%; }
+            100% { bottom: -100%; }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center h-screen">
+    <div class="scanline"></div>
+
+    <div class="text-center z-20 px-6">
+        <h1 class="glitch italic font-black" style="font-family: 'Plus Jakarta Sans';">404</h1>
+        
+        <div class="inline-block px-3 py-1 mb-6 border border-teal-500/30 bg-teal-500/10 rounded text-teal-400 text-[10px] tracking-[0.4em] uppercase font-bold">
+            Signal Dropped // Packet Loss
+        </div>
+
+        <p class="max-w-md mx-auto text-white/40 text-sm leading-relaxed mb-10">
+            The transmission you are seeking has been intercepted or does not exist in this sector of the <span class="text-white/60">Hermes Network</span>. 
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-lg mx-auto">
+            <a href="index.html" class="glass-ui p-4 rounded-2xl group hover:border-teal-400/50 transition-all">
+                <div class="text-[10px] text-teal-400 font-bold uppercase tracking-widest mb-1">Manual Override</div>
+                <div class="text-xs text-white/60 group-hover:text-white transition-colors">Return to Dashboard</div>
+            </a>
+            <button onclick="window.history.back()" class="glass-ui p-4 rounded-2xl group hover:border-white/20 transition-all text-left">
+                <div class="text-[10px] text-white/20 font-bold uppercase tracking-widest mb-1">Retry Link</div>
+                <div class="text-xs text-white/60 group-hover:text-white transition-colors">Re-establish Connection</div>
+            </button>
+        </div>
+
+        <div class="mt-12 opacity-20 text-[10px] uppercase tracking-tighter">
+            <p>ERR_PACKET_LOST: 0x000404</p>
+            <p>TIMESTAMP: <span id="current-time"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // Update the decorative timestamp
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').innerText = now.toISOString();
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>
